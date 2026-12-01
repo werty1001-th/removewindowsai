@@ -1093,11 +1093,11 @@ function Install-NOAIPackage {
 
                 Write-Status -msg 'Installing RemoveWindowsAI Package...'
                 try {
-                    Add-WindowsPackage -Online -PackagePath "$PSScriptRoot\RemoveWindowsAIPackage\$arch\werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" -NoRestart -IgnoreCheck -ErrorAction Stop >$null
+                    Add-WindowsPackage -Online -PackagePath "$PSScriptRoot\RemoveWindowsAIPackage\$arch\ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" -NoRestart -IgnoreCheck -ErrorAction Stop >$null
                 }
                 catch {
                     #user is using powershell 7 use dism command as fallback
-                    dism.exe /Online /Add-Package /PackagePath:"$PSScriptRoot\RemoveWindowsAIPackage\$arch\werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" /NoRestart /IgnoreCheck >$null
+                    dism.exe /Online /Add-Package /PackagePath:"$PSScriptRoot\RemoveWindowsAIPackage\$arch\ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" /NoRestart /IgnoreCheck >$null
                 }
            
             }
@@ -1105,19 +1105,19 @@ function Install-NOAIPackage {
                 Write-Status -msg 'Downloading RemoveWindowsAI Package From Github...'
                 $ProgressPreference = 'SilentlyContinue'
                 try {
-                    Invoke-WebRequest -Uri "https://github.com/werty1001-th/RemoveWindowsAI/raw/refs/heads/main/RemoveWindowsAIPackage/$arch/werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" -OutFile "$($tempDir)werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" -UseBasicParsing -ErrorAction Stop
+                    Invoke-WebRequest -Uri "https://github.com/zoicware/RemoveWindowsAI/raw/refs/heads/main/RemoveWindowsAIPackage/$arch/ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" -OutFile "$($tempDir)ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" -UseBasicParsing -ErrorAction Stop
                 }
                 catch {
-                    Write-Status -msg "Unable to Download Package at: https://github.com/werty1001-th/RemoveWindowsAI/raw/refs/heads/main/RemoveWindowsAIPackage/$arch/werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" -errorOutput
+                    Write-Status -msg "Unable to Download Package at: https://github.com/zoicware/RemoveWindowsAI/raw/refs/heads/main/RemoveWindowsAIPackage/$arch/ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" -errorOutput
                     return
                 }
 
                 Write-Status -msg 'Installing RemoveWindowsAI Package...'
                 try {
-                    Add-WindowsPackage -Online -PackagePath "$($tempDir)werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" -NoRestart -IgnoreCheck -ErrorAction Stop >$null
+                    Add-WindowsPackage -Online -PackagePath "$($tempDir)ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" -NoRestart -IgnoreCheck -ErrorAction Stop >$null
                 }
                 catch {
-                    dism.exe /Online /Add-Package /PackagePath:"$($tempDir)werty1001-thRemoveWindowsAI-$($arch)1.0.0.0.cab" /NoRestart /IgnoreCheck >$null
+                    dism.exe /Online /Add-Package /PackagePath:"$($tempDir)ZoicwareRemoveWindowsAI-$($arch)1.0.0.0.cab" /NoRestart /IgnoreCheck >$null
                 }
             }
         }
@@ -1126,7 +1126,7 @@ function Install-NOAIPackage {
         }
         
         Write-Status -msg 'Checking update package install status...'
-        $package = Get-WindowsPackage -Online | Where-Object { $_.PackageName -like '*werty1001-th*' }
+        $package = Get-WindowsPackage -Online | Where-Object { $_.PackageName -like '*zoicware*' }
         if ($package.PackageState -eq 'InstallPending') {
             Write-Status -msg 'Package installed incorrectly... Uninstalling!' -errorOutput
             try {
@@ -1139,7 +1139,7 @@ function Install-NOAIPackage {
             $regPath = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages'
             Get-ChildItem $regPath | ForEach-Object {
                 $value = try { Get-ItemProperty "registry::$($_.Name)" -ErrorAction Stop } catch { $null }
-                if ($value -and $value.PSPath -like '*werty1001-th*') {
+                if ($value -and $value.PSPath -like '*zoicware*') {
                     Remove-Item -Path $value.PSPath -Recurse -Force
                 }
             }
@@ -1147,7 +1147,7 @@ function Install-NOAIPackage {
     }
     else {
         
-        $package = Get-WindowsPackage -Online | Where-Object { $_.PackageName -like '*werty1001-th*' }
+        $package = Get-WindowsPackage -Online | Where-Object { $_.PackageName -like '*zoicware*' }
         if ($package) {
             Write-Status 'Removing Custom Windows Update Package...' 
             try {
@@ -1160,7 +1160,7 @@ function Install-NOAIPackage {
             $regPath = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages'
             Get-ChildItem $regPath | ForEach-Object {
                 $value = try { Get-ItemProperty "registry::$($_.Name)" -ErrorAction Stop } catch { $null }
-                if ($value -and $value.PSPath -like '*werty1001-th*') {
+                if ($value -and $value.PSPath -like '*zoicware*') {
                     Remove-Item -Path $value.PSPath -Recurse -Force
                 }
             }
