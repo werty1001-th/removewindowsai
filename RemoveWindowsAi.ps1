@@ -57,7 +57,7 @@ if ($psversion -ge 7) {
 
 If (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]'Administrator')) {
     #leave out the trailing " to add supplied params first 
-    $arglist = "-NoProfile -ExecutionPolicy Bypass -C `"& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/zoicware/RemoveWindowsAI/main/RemoveWindowsAi.ps1')))"
+    $arglist = "-NoProfile -ExecutionPolicy Bypass -C `"& ([scriptblock]::Create((irm 'https://raw.githubusercontent.com/werty1001-th/RemoveWindowsAI/main/RemoveWindowsAi.ps1')))"
     #pass the correct params if supplied
     if ($nonInteractive) {
         $arglist = $arglist + ' -nonInteractive'
